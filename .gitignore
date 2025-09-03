@@ -1,0 +1,5 @@
+# ignore the dotenv file in all environments
+.env
+node_modules/
+seven-backend/uploads/.
+```

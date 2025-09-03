@@ -1,0 +1,12 @@
+#create-project-button {
+  padding: 0 1rem;
+  color: #53b3e2;
+  background-color: #fff;
+  border-radius: 15rem;
+  border: 2px solid #53b3e2;
+  &:hover {
+    color: #fff;
+    background-color: #53b3e2;
+    border: 2px solid #53b3e2;
+  }
+}

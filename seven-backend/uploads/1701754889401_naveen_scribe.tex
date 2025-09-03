@@ -1,0 +1,173 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+\usepackage{enumitem}
+\usepackage{subcaption}
+
+\begin{document}
+
+\title{Why K-means Works}
+\author{Chekkapalli Naveen}
+
+\maketitle
+
+\section{What is a good partition}
+
+A good partition in clustering refers to a grouping of data points into clusters where the data points within the same cluster are highly similar to each other, exhibiting high intra-cluster similarity. This concept is central to the effectiveness of clustering algorithms like K-means.
+
+\subsection{Key Characteristics of a Good Partition}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Compactness}: Data points within a cluster are closely packed together, indicating that they share similar characteristics or attributes.
+    
+    \item \textbf{Connectedness}: Data points in the same cluster are connected in the feature space, meaning that there are no significant gaps or outliers within the cluster.
+    
+    \item \textbf{Small Within-Cluster Variance}: The variance (spread) of data points within each cluster is minimized. This is often quantified by minimizing the sum of squared distances between data points and their cluster centroids.
+    
+    \item \textbf{High Cohesion}: Cohesion measures how tightly the data points are bound within a cluster. In a good partition, cohesion is high, indicating that data points in the same cluster are strongly related.
+    
+    \item \textbf{Distinct Separation}: There is clear separation or dissimilarity between clusters. Data points in different clusters should be significantly different from each other.
+    
+    \item \textbf{Well-Defined Clusters}: Each cluster represents a meaningful and distinct group of data points that share common characteristics or belong to the same category.
+\end{enumerate}
+
+\section{K-means Clustering and Achieving a Good Partition}
+
+In the context of K-means clustering, the algorithm iteratively tries to achieve a good partition by optimizing the average distance to members of the same cluster. The final partition is considered good when it satisfies the above characteristics, resulting in clusters that are internally coherent and well-separated from each other.
+
+\subsection{Minimization of Within-Cluster distance}
+
+K-means aims to minimize the within-cluster variance or the sum of squared distances between data points and their respective cluster centroids. This objective function is mathematically expressed as:
+
+\[
+\text{argmin}_{C}\sum_{i=1}^{k}\sum_{x \in C_i}||x - \mu_i||^2
+\]
+
+Where:
+\begin{align*}
+C_i & : \text{Cluster } i \\
+\mu_i & : \text{Centroid of cluster } i \\
+x & : \text{Data point}
+\end{align*}
+
+By minimizing this objective function, K-means tends to create compact, well-separated clusters.
+
+\section{Mathematical Explanation}
+
+The K-means algorithm works by optimizing an objective function that measures the within-cluster variance. This objective function can be mathematically expressed as follows:
+
+\[
+\text{argmin}_{C}\sum_{i=1}^{k}\sum_{x \in C_i}||x - \mu_i||^2
+\]
+
+Where:
+\begin{align*}
+C_i & : \text{Cluster } i \\
+\mu_i & : \text{Centroid of cluster } i \\
+x & : \text{Data point}
+\end{align*}
+
+Let's break down the mathematical explanation step by step:
+
+\subsection{Objective Function}
+
+The K-means objective function is the sum of squared distances between each data point $x$ and the centroid $\mu_i$ of its assigned cluster $C_i$. Minimizing this objective function implies that we are searching for centroids that minimize the distance between data points within the same cluster.
+
+\subsection{Cluster Assignment}
+
+In the assignment step, K-means assigns each data point to the cluster whose centroid is closest in terms of Euclidean distance. Mathematically, this assignment is represented as:
+
+\[
+j = \text{argmin}_j ||x_i - \mu_j||^2
+\]
+
+This ensures that each data point is assigned to the cluster with the nearest centroid, effectively grouping similar data points together.
+
+\subsection{Centroid Update}
+
+In the centroid update step, K-means calculates the new centroids as the mean of all data points assigned to each cluster:
+
+\[
+\mu_j = \frac{1}{|C_j|} \sum_{x \in C_j} x
+\]
+
+This step adjusts the centroids to minimize the within-cluster variance, as the mean represents a central point that minimizes the sum of squared distances to all data points in the cluster.
+
+\subsection{Convergence}
+
+K-means iteratively repeats the assignment and centroid update steps until convergence. During each iteration, the assignment step ensures that data points are assigned to the cluster with the nearest centroid, and the update step adjusts the centroids based on the current assignment. As long as the assignment step continues to improve the clustering by reducing the within-cluster variance, the algorithm converges.
+
+\subsection{Local Minimum}
+
+K-means converges to a local minimum of the objective function. Although it may not find the global minimum, this local minimum represents a meaningful clustering of the data where the within-cluster variance is minimized.
+
+\section{Visual depictions of Iterations in K-means algorithm}
+
+
+\FloatBarrier
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{init.png}
+    \caption{Initial state of data points before clustering.}
+    \label{fig:init}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{init-k.png}
+    \caption{Random initialization of cluster centroids.}
+    \label{fig:init-k}
+  \end{subfigure}
+\end{figure}
+
+\FloatBarrier
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{center.png}
+    \caption{Computation of new cluster centroids.}
+    \label{fig:center}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{assign.png}
+    \caption{Assignment of data points to clusters.}
+    \label{fig:assign}
+  \end{subfigure}
+\end{figure}
+
+\FloatBarrier
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{after-assign.png}
+    \caption{Data points after the assignment step.}
+    \label{fig:after-assign}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{re-assign.png}
+    \caption{Re-assignment of data points in the next iteration.}
+    \label{fig:re-assign}
+  \end{subfigure}
+\end{figure}
+
+\FloatBarrier
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.45\textwidth]{final.png}
+  \caption{Final clustering result. No change in centroids after the second iteration.}
+  \label{fig:final}
+\end{figure}
+
+\FloatBarrier
+\section{Conclusion}
+
+In conclusion, mathematically, K-means works by iteratively adjusting cluster centroids to minimize the within-cluster variance, ultimately leading to the formation of clusters where data points within the same cluster are similar to each other while being distinct from data points in other clusters.
+
+\end{document}

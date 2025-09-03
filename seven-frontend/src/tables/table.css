@@ -1,0 +1,12 @@
+.table-header {
+    background-color: #b6e4fc;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+  }
+  .even-row {
+    background-color: #e6f4fc; /* Set your desired background color for even rows */
+  }
+  
+  .odd-row {
+    background-color: #fff; /* Set your desired background color for odd rows */
+  }
